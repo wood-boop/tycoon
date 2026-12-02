@@ -2,6 +2,7 @@ package com.semiconductortycoon.launcher
 
 import android.content.Context
 import android.net.Uri
+import android.util.Log
 import android.webkit.WebResourceResponse
 import java.io.ByteArrayInputStream
 import java.io.IOException
@@ -22,7 +23,7 @@ object AssetServer {
         if (url.host != HOST) return null
         var path = url.path ?: "/"
         if (path.isEmpty() || path.endsWith("/")) path += "index.html"
-        val assetPath = path.removePrefix("/")
+        val assetPath = normalize(path)
 
         return try {
             val stream = ctx.assets.open(assetPath)
@@ -35,6 +36,7 @@ object AssetServer {
                 stream,
             )
         } catch (e: IOException) {
+            Log.w("StLauncher", "asset 未找到: $assetPath")
             WebResourceResponse(
                 "text/plain",
                 "utf-8",
@@ -44,6 +46,18 @@ object AssetServer {
                 ByteArrayInputStream("404 Not Found: $assetPath".toByteArray()),
             )
         }
+    }
+
+    /**
+     * 页面 URL 是 /assets/ui/index.html，而 Android 的 assets 根目录**已经**是
+     * app/src/main/assets，所以要剥掉那层 "assets/"，否则会去找
+     * assets/assets/ui/index.html → IOException → 页面 404。
+     */
+    internal fun normalize(path: String): String {
+        var p = path.trimStart('/')
+        if (p.startsWith("assets/")) p = p.removePrefix("assets/")
+        if (p.isEmpty()) p = "ui/index.html"
+        return p
     }
 
     private fun mimeOf(path: String): String = when (path.substringAfterLast('.', "").lowercase()) {
