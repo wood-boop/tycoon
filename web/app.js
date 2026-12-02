@@ -280,6 +280,12 @@
     if (q) return q.replace(/\/+$/, '');
     var saved = window.localStorage.getItem('st.server');
     if (saved) return saved.replace(/\/+$/, '');
+    // 部署在面板服务器上时（同源），接口就是当前 origin
+    var proto = window.location.protocol;
+    var host = window.location.hostname || '';
+    if ((proto === 'http:' || proto === 'https:') && host.indexOf('github.io') < 0) {
+      return window.location.origin;
+    }
     return DEFAULT_SERVER;
   }
 
