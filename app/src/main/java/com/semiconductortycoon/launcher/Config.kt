@@ -10,7 +10,7 @@ import java.io.FileOutputStream
 
 /** 与原版 exe 里写死的常量一致。 */
 const val DEFAULT_SERVER = "http://47.103.53.225:1234"
-const val LAUNCHER_VERSION = "1.0.0"
+const val LAUNCHER_VERSION = "1.0.2"
 const val USER_AGENT = "SemiconductorTycoonLauncher/1.0"
 
 val appJson: Json = Json {
@@ -24,6 +24,8 @@ data class LauncherConfig(
     @SerialName("server_url") val serverUrl: String = DEFAULT_SERVER,
     @SerialName("install_dir") val installDir: String = "",
     @SerialName("game_package") val gamePackage: String = "",
+    /** 自用/调试：跳过清单 Ed25519 验签（仍校验文件 SHA-256）。 */
+    @SerialName("skip_signature") val skipSignature: Boolean = false,
 )
 
 /**

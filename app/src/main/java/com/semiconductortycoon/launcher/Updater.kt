@@ -24,11 +24,14 @@ class Updater(private val ctx: Context, private val store: ConfigStore) {
         val body = try {
             Net.getText(url, "获取 manifest.json")
         } catch (e: LauncherException) {
+            // 服务器上还没发布过版本时，面板不会生成 manifest.json
+            if (e.message?.contains("404") == true) {
+                throw LauncherException("服务器上没有 manifest.json（HTTP 404）：先去管理面板发布一个游戏版本")
+            }
             throw e
         } catch (e: Exception) {
             throw LauncherException("解析 manifest.json 失败: ${e.message}")
         }
-        val pub = requirePublicKey()
         val canonical = Ed25519.canonicalWithoutSignature(body)
             ?: throw LauncherException("解析 manifest.json 失败: 非法 JSON")
         val signature = runCatching {
@@ -38,8 +41,11 @@ class Updater(private val ctx: Context, private val store: ConfigStore) {
                     ?.let { (it as? kotlinx.serialization.json.JsonPrimitive)?.content }
             }
         }.getOrNull()
-        if (!Ed25519.verify(pub, canonical, signature)) {
-            throw LauncherException("manifest.json Ed25519 数字签名校验失败，已拦截不可信更新！")
+        if (!cfg.skipSignature) {
+            val pub = requirePublicKey()
+            if (!Ed25519.verify(pub, canonical, signature)) {
+                throw LauncherException("manifest.json Ed25519 数字签名校验失败，已拦截不可信更新！")
+            }
         }
         return runCatching { appJson.decodeFromString<GameManifest>(body) }
             .getOrElse { throw LauncherException("解析 manifest.json 失败: ${it.message}") }
@@ -48,7 +54,6 @@ class Updater(private val ctx: Context, private val store: ConfigStore) {
     fun launcherManifest(cfg: LauncherConfig): LauncherManifest {
         val url = Net.joinUrl(cfg.serverUrl, "launcher-manifest.json")
         val body = Net.getText(url, "检查启动器更新")
-        val pub = requirePublicKey()
         val canonical = Ed25519.canonicalWithoutSignature(body)
             ?: throw LauncherException("解析 launcher-manifest.json 失败: 非法 JSON")
         val signature = runCatching {
@@ -56,8 +61,11 @@ class Updater(private val ctx: Context, private val store: ConfigStore) {
                 ?.get("signature")
                 ?.let { (it as? kotlinx.serialization.json.JsonPrimitive)?.content }
         }.getOrNull()
-        if (!Ed25519.verify(pub, canonical, signature)) {
-            throw LauncherException("launcher-manifest.json Ed25519 签名校验失败，已拦截不可信更新！")
+        if (!cfg.skipSignature) {
+            val pub = requirePublicKey()
+            if (!Ed25519.verify(pub, canonical, signature)) {
+                throw LauncherException("launcher-manifest.json Ed25519 签名校验失败，已拦截不可信更新！")
+            }
         }
         return runCatching { appJson.decodeFromString<LauncherManifest>(body) }
             .getOrElse { throw LauncherException("解析 launcher-manifest.json 失败: ${it.message}") }

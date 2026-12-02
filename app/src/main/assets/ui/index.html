@@ -115,6 +115,12 @@
       </label>
       <p class="hint">游戏包名由服务器清单决定，不在此处修改。</p>
 
+      <label class="check" for="inp-skip">
+        <input id="inp-skip" type="checkbox">
+        <span>跳过清单验签（自用/调试）</span>
+      </label>
+      <p class="hint">开启后不再校验 manifest.json 的 Ed25519 签名，只校验文件 SHA-256。仅在服务器由你控制时使用。</p>
+
       <button class="btn btn--primary" id="btn-save" type="button">保存设置</button>
       <p class="form-note" id="settings-note" hidden></p>
     </div>

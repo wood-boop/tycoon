@@ -57,6 +57,7 @@ data class ConfigView(
     @SerialName("server_url") val serverUrl: String,
     @SerialName("install_dir") val installDir: String,
     @SerialName("game_package") val gamePackage: String,
+    @SerialName("skip_signature") val skipSignature: Boolean = false,
 )
 
 /** get_dashboard 的返回体，字段名与原版前端保持一致。 */

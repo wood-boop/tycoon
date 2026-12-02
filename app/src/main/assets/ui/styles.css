@@ -612,3 +612,13 @@ input {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* 设置区：复选框 */
+.check {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; margin-top: 4px;
+  border: 1px solid var(--line, rgba(255,255,255,0.12));
+  border-radius: 12px; background: rgba(255,255,255,0.03);
+  font-size: 14px; color: var(--fg, #e6e8ee);
+}
+.check input { width: 18px; height: 18px; accent-color: var(--brand, #FF8A3D); }

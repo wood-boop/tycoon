@@ -102,6 +102,7 @@ class LauncherService(private val ctx: Context) {
         val serverUrl = str("serverUrl")
         val installDir = str("installDir")
         val gamePackage = str("gamePackage")
+        val skipSignature = (obj["skipSignature"] as? JsonPrimitive)?.contentOrNull?.toBoolean() ?: false
         if (serverUrl.isBlank() || installDir.isBlank()) {
             throw LauncherException("服务器地址与安装目录不能为空")
         }
@@ -110,6 +111,7 @@ class LauncherService(private val ctx: Context) {
                 serverUrl = serverUrl.trimEnd('/'),
                 installDir = installDir,
                 gamePackage = gamePackage,
+                skipSignature = skipSignature,
             )
         )
         lastError = null
@@ -211,6 +213,7 @@ class LauncherService(private val ctx: Context) {
                 serverUrl = cfg.serverUrl,
                 installDir = dir.absolutePath,
                 gamePackage = cfg.gamePackage,
+                skipSignature = cfg.skipSignature,
             ),
             installedVersion = store.installedVersion(),
             remoteVersion = remoteVersion,

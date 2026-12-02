@@ -562,7 +562,11 @@
     var missing = d.missing_or_corrupt_count;
     var integrityText = '未知';
     var integrityTone = 'warn';
-    if (isNum(missing) && missing >= 0) {
+    // 拿不到远端清单时无法判断完整性，不能显示“完整”
+    if (!d.remote_version) {
+      integrityText = '未知';
+      integrityTone = 'warn';
+    } else if (isNum(missing) && missing >= 0) {
       integrityText = missing > 0 ? '缺 ' + missing + ' 个文件' : '完整';
       integrityTone = missing > 0 ? 'bad' : 'ok';
     } else if (d.has_all_required_files === true) {
@@ -591,6 +595,8 @@
     }
     var pkgInput = $('inp-package');
     if (pkgInput) pkgInput.value = config.game_package == null ? '' : String(config.game_package);
+    var skipInput = $('inp-skip');
+    if (skipInput && !settingsDirty) skipInput.checked = config.skip_signature === true;
 
     renderAnnouncements(d.announcements);
 
@@ -751,9 +757,11 @@
       showError('服务器地址与安装目录不能为空');
       return;
     }
+    var skipInput = $('inp-skip');
     runCommand(findAction('btn-save'), {
       serverUrl: serverUrl,
-      installDir: installDir
+      installDir: installDir,
+      skipSignature: !!(skipInput && skipInput.checked)
     }, function (data) {
       settingsDirty = false;
       if (data && typeof data === 'object') render(data);
@@ -815,6 +823,7 @@
     on('settings-toggle', 'click', onSettingsToggle);
     on('inp-server', 'input', markSettingsDirty);
     on('inp-install', 'input', markSettingsDirty);
+    on('inp-skip', 'change', markSettingsDirty);
     on('error-close', 'click', hideError);
 
     // 无桥接：标出预览模式，数据全部走 mock
