@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f1115">
+<title>半导体大亨 · 官方下载页</title>
+<meta name="description" content="半导体大亨 官方下载页：读取服务器清单，校验签名后下载启动器与游戏资源。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main class="app">
+
+  <header class="brand">
+    <img class="brand__logo" src="logo.png" alt="半导体大亨 Logo" width="56" height="56">
+    <div class="brand__meta">
+      <h1 class="brand__title">半导体大亨</h1>
+      <p class="brand__subtitle">
+        网页版下载页
+        <span class="pill" id="launcher-version">网页版</span>
+      </p>
+    </div>
+    <span class="badge-mock" id="sig-badge" hidden>未验签</span>
+  </header>
+
+  <div class="error-bar" id="error-bar" role="alert" hidden>
+    <span class="error-bar__text" id="error-text"></span>
+    <button class="error-bar__close" id="error-close" type="button" aria-label="关闭">×</button>
+  </div>
+
+  <section class="card stats" aria-label="服务器状态">
+    <div class="stat">
+      <span class="stat__label">服务端版本</span>
+      <span class="stat__value" id="stat-remote">未知</span>
+    </div>
+    <div class="stat">
+      <span class="stat__label">发布时间</span>
+      <span class="stat__value" id="stat-date">未知</span>
+    </div>
+    <div class="stat">
+      <span class="stat__label">文件数</span>
+      <span class="stat__value" id="stat-count">未知</span>
+    </div>
+    <div class="stat">
+      <span class="stat__label">总体积</span>
+      <span class="stat__value" id="stat-size">未知</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card__head">
+      <h2 class="card__title">游戏资源</h2>
+      <span class="hint" id="file-hint">尚未加载清单</span>
+    </div>
+    <ul class="files" id="file-list"></ul>
+  </section>
+
+  <section class="actions">
+    <button class="btn btn--primary" id="btn-download" type="button">下载全部文件</button>
+    <div class="actions__row">
+      <button class="btn" id="btn-launcher" type="button">下载启动器</button>
+      <button class="btn" id="btn-refresh" type="button">刷新清单</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card__head">
+      <h2 class="card__title">公告</h2>
+    </div>
+    <div id="announce-wrap" class="announce"></div>
+  </section>
+
+  <section class="card">
+    <button class="settings-toggle" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-body">
+      <span>设置</span><span class="settings-toggle__mark">＋</span>
+    </button>
+    <div class="form" id="settings-body" hidden>
+      <label class="field" for="inp-server">
+        <span class="field__label">服务器地址</span>
+        <input class="input input--mono" id="inp-server" type="url" inputmode="url"
+               placeholder="http://47.103.53.225:1234" autocomplete="off" spellcheck="false">
+      </label>
+      <p class="hint">默认读取当前页面地址；跨域时服务器需要允许 CORS。</p>
+      <button class="btn btn--primary" id="btn-save" type="button">保存并重新加载</button>
+      <p class="form-note" id="settings-note" hidden></p>
+    </div>
+  </section>
+
+  <p class="foot">
+    半导体大亨 · 官方下载页<br>
+    清单签名用 WebCrypto 校验；浏览器不开就只校验文件 SHA-256
+  </p>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="foot">需要启用 JavaScript。</p></noscript>
+
+<script src="app.js"></script>
+</body>
+</html>

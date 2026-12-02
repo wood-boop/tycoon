@@ -64,6 +64,19 @@ GH_TOKEN=ghp_xxx tools/push.sh https://github.com/USER/REPO.git
 
 仓库已经初始化好：`main` 分支 + `v1.0.0` tag 都已提交，推上去即触发构建。
 
+## 网页版（web/）
+
+`web/` 是一份纯静态下载页，读同一套接口：清单验签 → 列版本/文件 → 单文件或一键下载，
+外加公告与启动器下载。浏览器做不到启动本地游戏、写指定目录、自更新，所以它是**下载页**而不是启动器。
+
+```bash
+cd web && python3 -m http.server 8080
+# 打开 http://127.0.0.1:8080/?server=http://47.103.53.225:1234
+```
+
+上线方式与 CORS / mixed-content 注意事项见 [web/README.md](web/README.md)。
+最省事的是把 `web/` 四个文件丢到你面板服务器的 web 目录，同源访问。
+
 ## 签名密钥（两套，别混）
 
 | 用途 | 私钥在哪 | 公钥在哪 | 丢了会怎样 |
