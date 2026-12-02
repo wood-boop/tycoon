@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f1115">
+<title>半导体大亨 · 官方启动器</title>
+<!-- 只引用本地相对资源：styles.css / app.js / logo.png。无外链、无 CDN、无内联脚本、无构建步骤。 -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main class="app">
+
+  <!-- 1. 顶部品牌 -->
+  <header class="brand">
+    <img class="brand__logo" src="logo.png" alt="半导体大亨 Logo" width="56" height="56">
+    <div class="brand__meta">
+      <h1 class="brand__title">半导体大亨</h1>
+      <p class="brand__subtitle">
+        官方启动器
+        <span class="pill" id="launcher-version">启动器版本未知</span>
+      </p>
+    </div>
+    <span class="badge-mock" id="mock-badge" hidden>预览模式</span>
+  </header>
+
+  <!-- 7. 错误条：last_error 或 invoke 抛出的错误 -->
+  <div class="error-bar" id="error-bar" role="alert" hidden>
+    <span class="error-bar__text" id="error-text"></span>
+    <button class="error-bar__close" id="error-close" type="button" aria-label="关闭错误提示">×</button>
+  </div>
+
+  <!-- 2. 状态卡 -->
+  <section class="card stats" aria-label="启动器状态">
+    <div class="stat">
+      <span class="stat__label">本地版本</span>
+      <span class="stat__value" id="stat-local">未知</span>
+    </div>
+    <div class="stat">
+      <span class="stat__label">远端版本</span>
+      <span class="stat__value" id="stat-remote">未知</span>
+    </div>
+    <div class="stat">
+      <span class="stat__label">资源完整性</span>
+      <span class="stat__value" id="stat-integrity">未知</span>
+    </div>
+    <div class="stat">
+      <span class="stat__label">当前阶段</span>
+      <span class="stat__value" id="stat-stage">空闲</span>
+    </div>
+  </section>
+
+  <!-- 3. 进度条：空闲时隐藏 -->
+  <section class="card progress" id="progress" hidden aria-live="polite">
+    <div class="progress__head">
+      <span class="progress__title" id="progress-title">准备中</span>
+      <span class="progress__percent" id="progress-percent">0%</span>
+    </div>
+    <div class="progress__track" id="progress-track">
+      <div class="progress__fill" id="progress-fill"></div>
+    </div>
+    <div class="progress__rows">
+      <span class="progress__file" id="progress-file" hidden></span>
+      <span class="progress__meta" id="progress-meta" hidden></span>
+    </div>
+  </section>
+
+  <!-- 4. 主按钮区 -->
+  <section class="card actions" aria-label="操作">
+    <button class="btn btn--primary" id="btn-play" type="button">开始游戏</button>
+    <button class="btn" id="btn-sync" type="button">更新与修复</button>
+    <button class="btn" id="btn-launcher" type="button">检查启动器更新</button>
+    <button class="btn btn--ghost btn--wide" id="btn-dir" type="button">打开目录</button>
+  </section>
+
+  <!-- 5. 公告区：置顶优先，内容可折叠 -->
+  <section class="card" aria-label="公告">
+    <h2 class="section__title">公告</h2>
+    <div class="announce-list" id="announce-list"></div>
+    <p class="empty" id="announce-empty">暂无公告</p>
+  </section>
+
+  <!-- 6. 设置区（可折叠） -->
+  <section class="card">
+    <button class="section__toggle" id="settings-toggle" type="button"
+            aria-expanded="false" aria-controls="settings-body">
+      <span>设置</span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+
+    <div class="form" id="settings-body" hidden>
+      <label class="field" for="inp-server">
+        <span class="field__label">服务器地址</span>
+        <input class="input input--mono" id="inp-server" type="url" inputmode="url"
+               autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="http://服务器地址:端口">
+      </label>
+
+      <label class="field" for="inp-install">
+        <span class="field__label">安装目录</span>
+        <input class="input input--mono" id="inp-install" type="text"
+               autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="游戏资源存放目录">
+      </label>
+      <p class="hint">
+        Android 默认落在 App 私有目录（Android/data/…/files/game），无需存储权限；
+        填写 SAF 目录后启动器会改用该目录。
+      </p>
+
+      <label class="field" for="inp-package">
+        <span class="field__label">游戏包名</span>
+        <input class="input input--mono" id="inp-package" type="text" readonly>
+      </label>
+      <p class="hint">游戏包名由服务器清单决定，不在此处修改。</p>
+
+      <button class="btn btn--primary" id="btn-save" type="button">保存设置</button>
+      <p class="form-note" id="settings-note" hidden></p>
+    </div>
+  </section>
+
+  <p class="foot">
+    半导体大亨 · 官方启动器<br>
+    资源来自官方服务器，启动前自动校验签名与文件完整性
+  </p>
+
+</main>
+
+<!-- 轻提示 -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p class="foot">需要启用 JavaScript 才能使用启动器界面。</p></noscript>
+
+<script src="app.js"></script>
+</body>
+</html>
