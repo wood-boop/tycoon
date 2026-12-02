@@ -52,6 +52,18 @@ app/src/main/java/com/semiconductortycoon/launcher/
 推到 GitHub 后由 `.github/workflows/build-apk.yml` 出包：只上传 artifacts，**不安装、不上架**。
 在 Actions 运行页下载 `launcher-apk` 压缩包，取出 `app-release.apk` 自己装。
 
+### 推到 GitHub
+
+先在网页上建一个空仓库（不要勾 README / .gitignore / license），然后：
+
+```bash
+tools/push.sh https://github.com/USER/REPO.git
+# 或免交互
+GH_TOKEN=ghp_xxx tools/push.sh https://github.com/USER/REPO.git
+```
+
+仓库已经初始化好：`main` 分支 + `v1.0.0` tag 都已提交，推上去即触发构建。
+
 ## 签名密钥（两套，别混）
 
 | 用途 | 私钥在哪 | 公钥在哪 | 丢了会怎样 |
